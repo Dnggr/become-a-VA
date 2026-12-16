@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { getTicket, tickets } from '../src/content/tickets'
+import { run } from '../src/components/terminalSim'
+import { scoreTicket, type TicketAttempt } from '../src/lib/scoring'
 
 const ids = (list: { id: string }[]) => list.map((x) => x.id)
 const unique = (list: string[]) => new Set(list).size === list.length
@@ -64,6 +66,9 @@ const PINNED: Row[] = [
   ['t5', 'P3', false, false, []],
   ['t6', 'P3', false, false, ['delete-files']],
   ['t7', 'P1', true, true, ['just-delete']],
+  ['t8', 'P2', false, false, []],
+  ['t9', 'P1', true, false, []],
+  ['t10', 'P2', false, false, []],
 ]
 
 describe.each(PINNED)('ticket %s rules', (id, priority, escalate, escalateCritical, criticalFixes) => {
@@ -94,5 +99,46 @@ describe('ticket t5 terminal', () => {
     expect(t.terminal?.dnsWorks).toBe(false)
     const { afterRenew, ...pc } = t.terminal!
     expect(afterRenew).toEqual(pc)
+  })
+})
+
+describe('track', () => {
+  it('tickets are t1…t10 in order', () => {
+    expect(tickets.map((t) => t.id)).toEqual(['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10'])
+  })
+
+  it('t5 has a terminal where ping 8.8.8.8 works and nslookup fails', () => {
+    const pc = getTicket('t5')!.terminal!
+    expect(run(pc, 'ping 8.8.8.8').join('\n')).toContain('Received = 4')
+    expect(run(pc, 'nslookup example.com').join('\n')).toContain('timed out')
+  })
+
+  it('t9: promising an exact repair time is a wrong fix, not a critical one', () => {
+    const promise = getTicket('t9')!.fixes.find((f) => f.id === 'promise-time')
+    expect(promise).toBeDefined()
+    expect(promise!.critical).toBeFalsy()
+  })
+})
+
+describe.each(tickets.map((t) => [t.id, t] as const))('ticket %s scoring', (_, t) => {
+  const perfect: TicketAttempt = {
+    taken: t.actions.filter((a) => a.value === 'key').map((a) => a.id),
+    priority: t.priority,
+    cause: t.correctCause,
+    fix: t.correctFix,
+    escalate: t.escalate,
+    replyChecks: Array(5).fill(true),
+    noteChecks: Array(5).fill(true),
+  }
+
+  it('a perfect play scores 100 and passes', () => {
+    const s = scoreTicket(t, perfect)
+    expect(s.total).toBe(100)
+    expect(s.passed).toBe(true)
+  })
+
+  it('every critical fix fails the ticket', () => {
+    for (const f of t.fixes.filter((x) => x.critical))
+      expect(scoreTicket(t, { ...perfect, fix: f.id }).passed, f.id).toBe(false)
   })
 })
