@@ -4,8 +4,9 @@ import { NOTE_CHECKLIST, PRIORITY_GUIDE, PRIORITY_NOTE, REPLY_CHECKLIST } from '
 import { getTicket } from '../content/tickets'
 import { ReviewLabel } from '../components/ReviewLabel'
 import { Terminal } from '../components/Terminal'
-import { useBestScores } from '../lib/bestScores'
-import { isBetter, scoreTicket, type TicketScore } from '../lib/scoring'
+import { useProgress } from '../lib/progress'
+import { isBetterRecord, toRecord, type TicketRecord } from '../lib/progressModel'
+import { scoreTicket, type TicketScore } from '../lib/scoring'
 import { runCommand, startSession, takeAction, type Session } from '../lib/session'
 import type { Priority, Ticket } from '../types'
 import { NotFound } from './NotFound'
@@ -32,7 +33,7 @@ export function TicketWorkspace() {
 }
 
 function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () => void }) {
-  const { best, record } = useBestScores()
+  const { progress, recordTicket } = useProgress()
   const [session, setSession] = useState<Session>(() => startSession(ticket))
   const [tab, setTab] = useState<Tab>('chat')
   const [stage, setStage] = useState<Stage>('work')
@@ -65,7 +66,7 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
 
   const seeScore = () => {
     const result = scoreTicket(ticket, { taken: session.taken, ...choices, replyChecks, noteChecks })
-    record(ticket.id, result)
+    recordTicket(ticket.id, result)
     setScore(result)
     setStage('result')
   }
@@ -75,7 +76,7 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
       <TicketResult
         ticket={ticket}
         score={score}
-        best={bestOf(best[ticket.id], score)}
+        best={bestOf(progress?.tickets[ticket.id], score)}
         chosen={choices}
         onRetry={onRetry}
         headingRef={heading}
@@ -242,9 +243,10 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
   )
 }
 
-// The context updates after render, so show whichever of the stored best and this attempt is better.
-function bestOf(stored: TicketScore | undefined, current: TicketScore) {
-  return isBetter(current, stored) ? current : stored!
+// The saved record may not include this attempt yet, so show whichever is better.
+function bestOf(stored: TicketRecord | undefined, current: TicketScore): TicketRecord {
+  const attempt = toRecord(current)
+  return isBetterRecord(attempt, stored) ? attempt : stored!
 }
 
 function ActionButtons({

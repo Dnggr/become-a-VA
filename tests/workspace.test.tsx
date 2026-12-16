@@ -1,19 +1,12 @@
-import { render, screen, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { App } from '../src/App'
+import { renderApp as renderWith } from './renderApp'
 
 function renderAt(path: string) {
-  render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
-  )
-  return userEvent.setup()
+  return renderWith(path).user
 }
 
-type User = ReturnType<typeof userEvent.setup>
+type User = ReturnType<typeof renderAt>
 
 async function investigate(user: User) {
   for (const name of [
@@ -82,7 +75,7 @@ describe('ticket workspace', () => {
     await resolve(user)
     await finish(user, false)
     expect(screen.getByText(/Best so far: 100/)).toBeInTheDocument()
-    await user.click(screen.getByRole('link', { name: 'Home' }))
+    await user.click(screen.getByRole('link', { name: 'Back to Home' }))
     expect(screen.getByText(/Best score: 100/)).toBeInTheDocument()
   })
 
