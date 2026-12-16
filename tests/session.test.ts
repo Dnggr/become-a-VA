@@ -47,10 +47,14 @@ describe('session', () => {
     expect(takeAction(ticket, s, 'nope')).toEqual(s)
   })
 
-  it.each(['IPCONFIG', '  ipconfig  ', 'ipconfig /all', 'ipconfig   /renew'])('runCommand matches %j', (input) => {
+  it.each(['IPCONFIG', '  ipconfig  ', 'ipconfig /all', 'ipconfig   /all'])('runCommand matches %j', (input) => {
     const s = runCommand(ticket, startSession(ticket), input)
     expect(s.taken).toEqual(['ipc'])
     expect(s.facts).toEqual(['IP is 169.254.x.x'])
+  })
+
+  it.each(['ipconfig /renew', 'ipconfig /release'])('%j is a fix, not the ipconfig check', (input) => {
+    expect(runCommand(ticket, startSession(ticket), input).taken).toEqual([])
   })
 
   it('running the command twice counts once', () => {

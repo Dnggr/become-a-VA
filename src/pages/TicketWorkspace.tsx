@@ -5,7 +5,7 @@ import { getTicket } from '../content/tickets'
 import { ReviewLabel } from '../components/ReviewLabel'
 import { Terminal } from '../components/Terminal'
 import { useBestScores } from '../lib/bestScores'
-import { scoreTicket, type TicketScore } from '../lib/scoring'
+import { isBetter, scoreTicket, type TicketScore } from '../lib/scoring'
 import { runCommand, startSession, takeAction, type Session } from '../lib/session'
 import type { Priority, Ticket } from '../types'
 import { NotFound } from './NotFound'
@@ -75,7 +75,7 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
       <TicketResult
         ticket={ticket}
         score={score}
-        best={isBest(best[ticket.id], score)}
+        best={bestOf(best[ticket.id], score)}
         chosen={choices}
         onRetry={onRetry}
         headingRef={heading}
@@ -136,7 +136,7 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
             key={t}
             aria-pressed={tab === t}
             onClick={() => setTab(t)}
-            className={`rounded-md border-2 px-2 py-2 font-bold capitalize ${tab === t ? 'border-ink bg-ink text-on-ink' : 'border-line bg-surface'}`}
+            className={`rounded-md border-2 px-2 py-2 font-bold capitalize ${tab === t ? 'border-ink bg-ink text-on-ink' : 'border-edge bg-surface'}`}
           >
             {t}
           </button>
@@ -144,7 +144,7 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
       </nav>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <section aria-labelledby="chat-heading" className={`${panel(tab === 'chat')} rounded-lg border border-line bg-surface p-4`}>
+        <section aria-labelledby="chat-heading" className={`${panel(tab === 'chat')} min-w-0 rounded-lg border border-line bg-surface p-4`}>
           <h2 id="chat-heading" className="text-xl">
             Chat
           </h2>
@@ -159,7 +159,7 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
           <ActionButtons actions={asks} taken={taken} onTake={(a) => setSession((s) => takeAction(ticket, s, a))} />
         </section>
 
-        <section aria-label="Investigation" className={`${panel(tab === 'facts')} rounded-lg border border-line bg-surface p-4`}>
+        <section aria-label="Investigation" className={`${panel(tab === 'facts')} min-w-0 rounded-lg border border-line bg-surface p-4`}>
           <section aria-labelledby="facts-heading">
             <h2 id="facts-heading" className="text-xl">
               Facts found
@@ -168,8 +168,9 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
               <p className="text-muted">Nothing yet. Ask questions and run checks.</p>
             ) : (
               <ul className="mt-1 list-disc pl-5">
-                {session.facts.map((f) => (
-                  <li key={f}>{f}</li>
+                {session.facts.map((f, i) => (
+                  // Facts are only ever appended, so the index is a stable key.
+                  <li key={i}>{f}</li>
                 ))}
               </ul>
             )}
@@ -190,7 +191,7 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
           )}
         </section>
 
-        <section aria-labelledby="resolve-heading" className={`${panel(tab === 'resolve')} rounded-lg border border-line bg-surface p-4 md:col-span-2`}>
+        <section aria-labelledby="resolve-heading" className={`${panel(tab === 'resolve')} min-w-0 rounded-lg border border-line bg-surface p-4 md:col-span-2`}>
           <h2 id="resolve-heading" className="text-xl">
             Resolve
           </h2>
@@ -242,10 +243,8 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
 }
 
 // The context updates after render, so show whichever of the stored best and this attempt is better.
-function isBest(stored: TicketScore | undefined, current: TicketScore) {
-  if (!stored) return current
-  if (stored.passed !== current.passed) return current.passed ? current : stored
-  return current.total > stored.total ? current : stored
+function bestOf(stored: TicketScore | undefined, current: TicketScore) {
+  return isBetter(current, stored) ? current : stored!
 }
 
 function ActionButtons({
@@ -264,7 +263,7 @@ function ActionButtons({
           key={a.id}
           disabled={taken(a.id)}
           onClick={() => onTake(a.id)}
-          className="rounded-md border-2 border-line bg-panel px-3 py-2 text-left enabled:hover:border-ink disabled:opacity-50"
+          className="rounded-md border-2 border-edge bg-panel px-3 py-2 text-left enabled:hover:border-ink disabled:border-line disabled:opacity-50"
         >
           {a.label}
         </button>
@@ -290,7 +289,7 @@ function Select({
       <select
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value || null)}
-        className="rounded-md border-2 border-line bg-panel px-2 py-2 font-normal"
+        className="rounded-md border-2 border-edge bg-panel px-2 py-2 font-normal"
       >
         <option value="">Choose…</option>
         {options.map((o) => (
@@ -311,7 +310,7 @@ function TextBox({ label, value, onChange }: { label: string; value: string; onC
         value={value}
         onChange={(e) => onChange(e.target.value)}
         rows={6}
-        className="rounded-md border-2 border-line bg-panel p-2 font-normal"
+        className="rounded-md border-2 border-edge bg-panel p-2 font-normal"
       />
     </label>
   )

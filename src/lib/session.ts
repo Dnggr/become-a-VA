@@ -25,9 +25,14 @@ export function takeAction(ticket: Ticket, s: Session, actionId: string): Sessio
 
 const firstWord = (text: string) => text.trim().toLowerCase().split(/\s+/)[0] ?? ''
 
+// These change the PC (they are the fix), so they never count as the read-only check.
+const FIX_ARGS = ['/release', '/renew']
+
 export function runCommand(ticket: Ticket, s: Session, input: string): Session {
   const typed = firstWord(input)
   if (!typed) return s
+  const args = input.trim().toLowerCase().split(/\s+/).slice(1)
+  if (args.some((a) => FIX_ARGS.includes(a))) return s
   const action = ticket.actions.find((a) => a.command && firstWord(a.command) === typed && !s.taken.includes(a.id))
   return action ? apply(s, action) : s
 }

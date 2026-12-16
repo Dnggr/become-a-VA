@@ -9,11 +9,11 @@ export function App() {
   return (
     <BestScoresProvider>
       <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="tickets/:id" element={<TicketWorkspace />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="tickets/:id" element={<TicketWorkspace />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </BestScoresProvider>
   )

@@ -2,6 +2,13 @@
 
 Short log of what each AI session changed. Newest first.
 
+## 2026-12-16: Teach and polish (branch `teach-and-polish`)
+- Every ticket now has a `walkthrough` ("How a pro solves it") shown on every result screen.
+- Terminal: `ipconfig /release` and `/renew` change the PC (`execute()` in `terminalSim.ts`, `Scenario.afterRenew`); renew then ping works. Plain `ipconfig` no longer shows DHCP/DNS lines (only `/all`). `/release` and `/renew` no longer count as the ipconfig check.
+- New `--edge` color for borders of buttons and inputs (3:1 contrast, tested in `tests/contrast.test.ts`).
+- Terminal output scrolls sideways on phones instead of wrapping; grid columns can shrink (no page overflow at 360 px).
+- Cleanups from the Phase 1 review: reuse `isBetter`, fact list keys, App indentation, stronger "lower pass stays best" test.
+
 ## 2026-12-16: Phase 1 build (branch `phase-1-ticket-4`)
 - Vite + React + TS + Tailwind v4 + React Router + Vitest. Dark theme only, system fonts.
 - `lib/scoring.ts` (ticket scoring, keep-the-best rule), `lib/session.ts` (questions/checks/terminal commands), `lib/bestScores.tsx` (in-memory best scores, replaced by Firestore in Phase 2).

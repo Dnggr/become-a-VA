@@ -40,6 +40,43 @@ function pingLines(s: Scenario, target: string): string[] {
   return [...four(`Reply from ${target}: bytes=32 time=${local ? 1 : 18}ms TTL=${local ? 64 : 117}`), ...stats(4)];
 }
 
+const RELEASED = "0.0.0.0";
+
+function ipconfigLines(s: Scenario, all: boolean): string[] {
+  const lines = ["Windows IP Configuration", "", "Ethernet adapter Ethernet:", ""];
+  if (all) lines.push(`   DHCP Enabled. . . . . . . . . . . : ${s.dhcp ? "Yes" : "No"}`);
+  if (s.ip !== RELEASED) {
+    lines.push(
+      s.ip.startsWith("169.254.")
+        ? `   Autoconfiguration IPv4 Address. . : ${s.ip}`
+        : `   IPv4 Address. . . . . . . . . . . : ${s.ip}`,
+      `   Subnet Mask . . . . . . . . . . . : ${maskText(s.prefix)}`,
+    );
+  }
+  lines.push(`   Default Gateway . . . . . . . . . : ${s.gateway}`);
+  if (all) lines.push(`   DNS Servers . . . . . . . . . . . : ${s.dns}`);
+  return lines;
+}
+
+// Commands that change the PC. Everything else only reads it, through run().
+export function execute(s: Scenario, input: string): { output: string[]; scenario: Scenario } {
+  const [command, arg = ""] = input.trim().toLowerCase().split(/\s+/);
+  if (command === "ipconfig" && arg === "/release") {
+    const released = { ...s, ip: RELEASED, gateway: "", dns: "", dnsWorks: false };
+    return { output: ipconfigLines(released, false), scenario: released };
+  }
+  if (command === "ipconfig" && arg === "/renew") {
+    if (!s.afterRenew)
+      return {
+        output: ["Windows IP Configuration", "", "An error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out."],
+        scenario: s,
+      };
+    const renewed = { ...s.afterRenew, afterRenew: s.afterRenew };
+    return { output: ipconfigLines(renewed, false), scenario: renewed };
+  }
+  return { output: run(s, input), scenario: s };
+}
+
 export function run(s: Scenario, input: string): string[] {
   const [command, arg = ""] = input.trim().toLowerCase().split(/\s+/);
   const resolve = (name: string) => (parseIp(name) !== null ? name : s.dnsWorks ? s.names[name] : undefined);
@@ -47,15 +84,7 @@ export function run(s: Scenario, input: string): string[] {
   if (command === "help")
     return ["ipconfig            show this PC's network settings", "ping <target>       test whether a device answers", "tracert <target>    show each router on the way", "nslookup <name>     ask DNS for the address of a name"];
 
-  if (command === "ipconfig")
-    return [
-      "Ethernet adapter:",
-      `   DHCP Enabled. . . . . . . . : ${s.dhcp ? "Yes" : "No"}`,
-      `   ${s.ip.startsWith("169.254.") ? "Autoconfiguration IPv4 Address" : "IPv4 Address. . . . . . . . . ."}: ${s.ip}`,
-      `   Subnet Mask . . . . . . . . : ${maskText(s.prefix)}`,
-      `   Default Gateway . . . . . . : ${s.gateway}`,
-      `   DNS Servers . . . . . . . . : ${s.dns}`,
-    ];
+  if (command === "ipconfig") return ipconfigLines(s, arg === "/all");
 
   if (!arg && ["ping", "tracert", "traceroute", "nslookup"].includes(command)) return [`Usage: ${command} <target>, for example ${command} example.com`];
 

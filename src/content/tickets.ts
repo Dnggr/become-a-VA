@@ -125,6 +125,16 @@ const ticket4: Ticket = {
     up: [],
     names: { 'example.com': '203.0.113.9' },
     dnsWorks: false,
+    afterRenew: {
+      ip: '192.168.1.23',
+      prefix: 24,
+      gateway: '192.168.1.1',
+      dns: '192.168.1.1',
+      dhcp: true,
+      up: ['192.168.1.1', '8.8.8.8', '1.1.1.1', '203.0.113.9'],
+      names: { 'example.com': '203.0.113.9' },
+      dnsWorks: true,
+    },
   },
   sampleReply: `Hi Mark,
 
@@ -141,6 +151,14 @@ Checked: Other users online. ipconfig showed 169.254.x.x and no default gateway.
 Cause:   PC did not get an IP address from DHCP.
 Fix:     Ran ipconfig /release and ipconfig /renew. PC received a valid IP.
 Result:  User opened two websites. Confirmed working.`,
+  walkthrough: [
+    "Ask who is affected. Only Mark's PC is down and everyone else is online, so the office internet and router are fine. The problem is on his PC.",
+    'Ask what changed and when. It worked yesterday and broke when he turned the PC on, which is when a PC asks the network for an address.',
+    'Run ipconfig. An address starting with 169.254 and no default gateway means the PC asked the DHCP server for an address and got no answer, so Windows gave itself a placeholder that cannot reach the internet.',
+    'Fix it: ipconfig /release, then ipconfig /renew, to ask for a new address. Run ipconfig again and look for a normal address and a default gateway, then have Mark open a website.',
+    'If renewing fails, escalate to the network team and say what you already checked, so they do not start over.',
+    'Priority P3: one person is affected and the fix is quick. No escalation, because the fix worked.',
+  ],
   // Draft: ipconfig claims are confirmed on Microsoft Learn; the 169.254 / APIPA claim still needs an official source.
   review: 'draft',
   sources: [

@@ -102,6 +102,15 @@ export function TicketResult({
         </>
       )}
 
+      <h2 id="walkthrough-heading" className="mt-6 text-xl">
+        How a pro solves it
+      </h2>
+      <ol aria-labelledby="walkthrough-heading" className="mt-2 list-decimal space-y-1 pl-5">
+        {ticket.walkthrough.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+
       {best && <p className="mt-5 text-muted">{`Best so far: ${best.total} (${status(best)})`}</p>}
       <div className="mt-5 flex flex-wrap gap-3">
         <button className="btn" onClick={onRetry}>
