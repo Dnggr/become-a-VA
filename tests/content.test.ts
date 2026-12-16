@@ -16,6 +16,10 @@ describe.each(tickets.map((t) => [t.id, t] as const))('ticket %s', (_, ticket) =
     expect(unique(ids(ticket.fixes))).toBe(true)
   })
 
+  it('has a "How a pro solves it" walkthrough of at least 3 steps', () => {
+    expect(ticket.walkthrough.length).toBeGreaterThanOrEqual(3)
+  })
+
   it('every key action has a fact', () => {
     for (const a of ticket.actions.filter((a) => a.value === 'key')) expect(a.fact, a.id).toBeTruthy()
   })
@@ -44,5 +48,9 @@ describe('Ticket 4 harmful fixes', () => {
     const critical = t4.fixes.filter((f) => f.critical).map((f) => f.id)
     expect(critical).toEqual(expect.arrayContaining(['restart-router', 'copy-static-ip']))
     expect(t4.fixes.find((f) => f.id === t4.correctFix)?.critical).toBeFalsy()
+  })
+
+  it('renewing in the terminal gives a working address', () => {
+    expect(getTicket('t4')!.terminal?.afterRenew?.gateway).toBeTruthy()
   })
 })

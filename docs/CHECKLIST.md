@@ -30,7 +30,7 @@ Main goal: make the student industry-ready as a VA / support worker. See `ARCHIT
 
 ## Bugs
 
-- [ ] Ticket 4 is `draft`: the claim that a 169.254.x.x address means the PC could not reach a DHCP server (APIPA) needs an official source. Microsoft's DHCP troubleshooting page 404s; RFC 3927 (rfc-editor.org) was not fetchable in the 2026-12-16 session. Once confirmed, add the source and set `review: "sourced"`.
+- [x] Ticket 4 sourced 2026-12-16 (APIPA, ipconfig, ping on Microsoft Learn). Not found in an official source, so worded as a contingency: whether `/release` and `/renew` need an admin prompt.
 
 ## Suggestions / later
 

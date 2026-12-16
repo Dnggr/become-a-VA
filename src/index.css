@@ -8,7 +8,8 @@
   --ink: #e7eef7;
   --on-ink: #0c1524;
   --muted: #a3b4cc;
-  --line: #36496a;
+  --line: #36496a; /* dividers and card outlines only */
+  --edge: #6a80a3; /* borders of things you can press or type in: 3:1 or more */
   --warn: #f0b27a;
   --orange: #e8731a;
   --green: #2e9b57;
@@ -23,6 +24,7 @@
   --color-on-ink: var(--on-ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-edge: var(--edge);
   --color-warn: var(--warn);
   --color-pair-orange: var(--orange);
   --color-pair-green: var(--green);

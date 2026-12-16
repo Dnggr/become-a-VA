@@ -13,6 +13,7 @@ export type Scenario = {
   up: string[] // addresses that answer
   names: Record<string, string> // DNS names it can resolve
   dnsWorks: boolean
+  afterRenew?: Omit<Scenario, 'afterRenew'> // the PC after a successful ipconfig /renew
 }
 
 export type Action = Choice & {
@@ -43,6 +44,7 @@ export type Ticket = {
   terminal?: Scenario
   sampleReply: string
   sampleNote: string
+  walkthrough: string[] // "How a pro solves it", shown on every result
   review: Review
   sources: Source[]
 }
