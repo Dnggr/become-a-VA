@@ -53,7 +53,7 @@ describe('session', () => {
     expect(s.facts).toEqual(['IP is 169.254.x.x'])
   })
 
-  it.each(['ipconfig /renew', 'ipconfig /release'])('%j is a fix, not the ipconfig check', (input) => {
+  it.each(['ipconfig /renew', 'ipconfig /release', 'ipconfig /flushdns'])('%j is a fix, not the ipconfig check', (input) => {
     expect(runCommand(ticket, startSession(ticket), input).taken).toEqual([])
   })
 
