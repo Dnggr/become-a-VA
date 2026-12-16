@@ -90,3 +90,14 @@ describe('execute: commands that change the PC', () => {
     expect(result.output).toEqual(run(noDhcp, 'ping 8.8.8.8'))
   })
 })
+
+describe('ping by name', () => {
+  it('shows the name with its address, like Windows', () => {
+    const working: Scenario = { ...noDhcp, ...noDhcp.afterRenew, ip: '192.168.1.23', prefix: 24, gateway: '192.168.1.1', up: ['192.168.1.1', '203.0.113.9'], dnsWorks: true }
+    expect(run(working, 'ping example.com')[0]).toBe('Pinging example.com [203.0.113.9] with 32 bytes of data:')
+  })
+
+  it('ping by address shows just the address', () => {
+    expect(run(noDhcp, 'ping 8.8.8.8')[0]).toBe('Pinging 8.8.8.8 with 32 bytes of data:')
+  })
+})

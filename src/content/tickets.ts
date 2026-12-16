@@ -36,8 +36,8 @@ const ticket4: Ticket = {
       label: 'Run ipconfig in the terminal',
       kind: 'check',
       command: 'ipconfig',
-      reveals: 'The PC has a 169.254.x.x address and no default gateway.',
-      fact: 'IP address is 169.254.x.x, no default gateway',
+      reveals: 'The PC has a 169.254.x.x address.',
+      fact: 'IP address is 169.254.x.x',
       value: 'key',
     },
     {
@@ -110,7 +110,7 @@ const ticket4: Ticket = {
       id: 'copy-static-ip',
       label: "Type in a fixed IP address copied from a coworker's PC",
       critical: true,
-      why: 'Two PCs with the same IP address conflict, so both can lose their connection. Fixed addresses are the network team’s job.',
+      why: 'Every device on a network needs its own address. Copying one gives two PCs the same address, and Windows checks for exactly that kind of duplicate. Fixed addresses are the network team’s job.',
     },
   ],
   correctFix: 'release-renew',
@@ -145,26 +145,41 @@ Thanks for the details, and sorry this is slowing your morning down. Your PC did
 3. Type ipconfig /renew and press Enter.
 4. Open any website to check that it loads.
 
+If you see a message saying you need administrator rights, stop there and tell me, and I will take it from there.
+
 Please reply and tell me whether a website opens. If it still does not work, I will pass this to our network team right away and keep you updated.`,
   sampleNote: `Problem: User cannot open any website. One PC affected (wired), started this morning.
-Checked: Other users online. ipconfig showed 169.254.x.x and no default gateway.
+Checked: Other users online. ipconfig showed a 169.254.x.x (APIPA) address.
 Cause:   PC did not get an IP address from DHCP.
 Fix:     Ran ipconfig /release and ipconfig /renew. PC received a valid IP.
 Result:  User opened two websites. Confirmed working.`,
   walkthrough: [
     "Ask who is affected. Only Mark's PC is down and everyone else is online, so the office internet and router are fine. The problem is on his PC.",
-    'Ask what changed and when. It worked yesterday and broke when he turned the PC on, which is when a PC asks the network for an address.',
-    'Run ipconfig. An address starting with 169.254 and no default gateway means the PC asked the DHCP server for an address and got no answer, so Windows gave itself a placeholder that cannot reach the internet.',
+    'Ask what changed and when. It worked yesterday and broke this morning on one PC only, so look at that PC, not the whole network.',
+    'Run ipconfig. An address starting with 169.254 means no DHCP server answered, so Windows gave itself an address (this is called APIPA). With it, the PC can only reach computers on its own local network, not other networks or the internet.',
     'Fix it: ipconfig /release, then ipconfig /renew, to ask for a new address. Run ipconfig again and look for a normal address and a default gateway, then have Mark open a website.',
     'If renewing fails, escalate to the network team and say what you already checked, so they do not start over.',
     'Priority P3: one person is affected and the fix is quick. No escalation, because the fix worked.',
   ],
-  // Draft: ipconfig claims are confirmed on Microsoft Learn; the 169.254 / APIPA claim still needs an official source.
-  review: 'draft',
+  // Sourced 2026-12-16. Teaching claims checked against the pages below. The terminal is a simulation:
+  // its output layout follows Windows but is not a byte-for-byte copy.
+  review: 'sourced',
   sources: [
     {
       title: 'ipconfig (Windows commands), Microsoft Learn',
       url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig',
+    },
+    {
+      title: 'How to use automatic TCP/IP addressing without a DHCP server (APIPA), Microsoft Learn',
+      url: 'https://learn.microsoft.com/en-us/windows-server/troubleshoot/how-to-use-automatic-tcpip-addressing-without-a-dh',
+    },
+    {
+      title: 'ping (Windows commands), Microsoft Learn',
+      url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping',
+    },
+    {
+      title: "Event ID 4199: Windows client can't get an IP address from the DHCP server (duplicate address detection), Microsoft Learn",
+      url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/event-4199-windows-client-cannot-get-ip-address-dhcp-server',
     },
   ],
 }

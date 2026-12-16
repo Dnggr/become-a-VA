@@ -23,11 +23,11 @@ export const sameNet = (a: number, b: number, prefix: number) => (a & maskOf(pre
 
 const lookupFailed = (name: string) => [`Ping request could not find host ${name}. Please check the name and try again.`];
 
-function pingLines(s: Scenario, target: string): string[] {
+function pingLines(s: Scenario, target: string, name?: string): string[] {
   const own = parseIp(s.ip)!;
   const ip = parseIp(target)!;
   const local = sameNet(own, ip, s.prefix);
-  const head = `Pinging ${target} with 32 bytes of data:`;
+  const head = `Pinging ${name ? `${name} [${target}]` : target} with 32 bytes of data:`;
   const four = (line: string) => [head, line, line, line, line];
   const stats = (received: number) => ["", `Packets: Sent = 4, Received = ${received}, Lost = ${4 - received} (${(4 - received) * 25}% loss)`];
 
@@ -90,7 +90,7 @@ export function run(s: Scenario, input: string): string[] {
 
   if (command === "ping") {
     const target = resolve(arg);
-    return target ? pingLines(s, target) : lookupFailed(arg);
+    return target ? pingLines(s, target, target === arg ? undefined : arg) : lookupFailed(arg);
   }
 
   if (command === "tracert" || command === "traceroute") {
