@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Dark only. Palette from netlearning's "Server room" theme. */
+:root {
+  color-scheme: dark;
+  --panel: #0c1524;
+  --surface: #17243a;
+  --ink: #e7eef7;
+  --on-ink: #0c1524;
+  --muted: #a3b4cc;
+  --line: #36496a;
+  --warn: #f0b27a;
+  --orange: #e8731a;
+  --green: #2e9b57;
+  --blue: #3b7de0;
+  --brown: #a8693c;
+}
+
+@theme inline {
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-warn: var(--warn);
+  --color-pair-orange: var(--orange);
+  --color-pair-green: var(--green);
+  --color-pair-blue: var(--blue);
+  --color-pair-brown: var(--brown);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+
+body {
+  background: var(--color-panel);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-pair-blue);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Ported from netlearning: buttons sit on a hard shadow and press down into it. */
+  .btn {
+    display: inline-block;
+    white-space: nowrap;
+    border-radius: 0.5rem;
+    border: 2px solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    padding: 0.5rem 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--color-pair-orange);
+    transition: transform 90ms, box-shadow 90ms;
+  }
+  .btn-quiet {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 4px 0 var(--color-ink);
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--color-pair-orange);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    box-shadow: 0 6px 0 var(--color-ink);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+    box-shadow: none;
+  }
+  .btn-flat,
+  .btn-flat:hover:not(:disabled),
+  .btn-flat:active:not(:disabled) {
+    box-shadow: none;
+    transform: none;
+  }
+  .pop {
+    animation: pop 320ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .shake {
+    animation: shake 380ms;
+  }
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+}
+@keyframes shake {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

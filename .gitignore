@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.vite/
+coverage/
+
+# env (Firebase web config goes in .env.local)
+.env
+.env.*
+!.env.example
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Vercel
+.vercel/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+.superpowers/
