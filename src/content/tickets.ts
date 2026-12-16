@@ -93,6 +93,7 @@ const ticket4: Ticket = {
     {
       id: 'restart-router',
       label: 'Restart the office router',
+      critical: true,
       why: 'Everyone else is online, so the router is working. Restarting it would cut off the whole office.',
     },
     {
@@ -108,6 +109,7 @@ const ticket4: Ticket = {
     {
       id: 'copy-static-ip',
       label: "Type in a fixed IP address copied from a coworker's PC",
+      critical: true,
       why: 'Two PCs with the same IP address conflict, so both can lose their connection. Fixed addresses are the network team’s job.',
     },
   ],

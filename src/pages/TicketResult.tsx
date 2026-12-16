@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import { Link } from 'react-router'
 import type { TicketScore } from '../lib/scoring'
 import type { Ticket } from '../types'
@@ -10,12 +11,14 @@ export function TicketResult({
   best,
   chosen,
   onRetry,
+  headingRef,
 }: {
   ticket: Ticket
   score: TicketScore
   best: TicketScore | undefined
   chosen: { cause: string | null; fix: string | null }
   onRetry: () => void
+  headingRef?: Ref<HTMLHeadingElement>
 }) {
   const label = (list: { id: string; label: string }[], id: string) => list.find((x) => x.id === id)?.label
   const wrongFix = chosen.fix !== ticket.correctFix ? ticket.fixes.find((f) => f.id === chosen.fix) : undefined
@@ -29,7 +32,7 @@ export function TicketResult({
 
   return (
     <section aria-labelledby="result-heading" className="max-w-3xl">
-      <h1 id="result-heading" className="text-3xl">
+      <h1 id="result-heading" ref={headingRef} tabIndex={-1} className="text-3xl">
         Ticket #{ticket.id.replace(/^t/, '')} result
       </h1>
       <p className="mt-3 text-5xl font-bold">{`${score.total} / 100`}</p>

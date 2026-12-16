@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { App } from '../src/App'
 
 function renderAt(path: string) {
@@ -84,6 +84,30 @@ describe('ticket workspace', () => {
     expect(screen.getByText(/Best so far: 100/)).toBeInTheDocument()
     await user.click(screen.getByRole('link', { name: 'Home' }))
     expect(screen.getByText(/Best score: 100/)).toBeInTheDocument()
+  })
+
+  it('each new stage scrolls to the top and moves focus to its heading', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    const user = renderAt('/tickets/t4')
+    await investigate(user)
+    await resolve(user)
+    await user.click(screen.getByRole('button', { name: 'Submit' }))
+    expect(screen.getByRole('heading', { level: 1, name: /Score your writing/ })).toHaveFocus()
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    scrollTo.mockClear()
+    await user.click(screen.getByRole('button', { name: 'See my score' }))
+    expect(screen.getByRole('heading', { level: 1, name: /result/ })).toHaveFocus()
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    scrollTo.mockClear()
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    scrollTo.mockRestore()
+  })
+
+  it('the terminal is described as Mark running commands, not a remote session', () => {
+    renderAt('/tickets/t4')
+    expect(screen.getByRole('heading', { name: "Mark's Command Prompt: you ask, Mark types" })).toBeInTheDocument()
+    expect(screen.queryByText(/remote session/)).not.toBeInTheDocument()
   })
 
   it('unknown ticket shows Ticket not found with a Go home link', () => {

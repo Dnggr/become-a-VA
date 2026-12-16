@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { NOTE_CHECKLIST, PRIORITY_GUIDE, PRIORITY_NOTE, REPLY_CHECKLIST } from '../content/checklists'
 import { getTicket } from '../content/tickets'
@@ -24,7 +24,11 @@ export function TicketWorkspace() {
   const [attempt, setAttempt] = useState(0)
   if (!ticket) return <NotFound message="Ticket not found" />
   // A new key per attempt gives "Try again" a completely fresh screen.
-  return <TicketAttemptView key={`${ticket.id}-${attempt}`} ticket={ticket} onRetry={() => setAttempt((n) => n + 1)} />
+  const retry = () => {
+    setAttempt((n) => n + 1)
+    window.scrollTo(0, 0)
+  }
+  return <TicketAttemptView key={`${ticket.id}-${attempt}`} ticket={ticket} onRetry={retry} />
 }
 
 function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () => void }) {
@@ -38,6 +42,18 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
   const [replyChecks, setReplyChecks] = useState(REPLY_CHECKLIST.map(() => false))
   const [noteChecks, setNoteChecks] = useState(NOTE_CHECKLIST.map(() => false))
   const [score, setScore] = useState<TicketScore | null>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const firstRender = useRef(true)
+
+  // Each new stage replaces the screen: start at the top and move focus to its heading.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    window.scrollTo(0, 0)
+    heading.current?.focus()
+  }, [stage])
 
   const ready =
     choices.priority !== null &&
@@ -62,13 +78,14 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
         best={isBest(best[ticket.id], score)}
         chosen={choices}
         onRetry={onRetry}
+        headingRef={heading}
       />
     )
 
   if (stage === 'self-score')
     return (
       <section aria-labelledby="self-heading" className="max-w-4xl">
-        <h1 id="self-heading" className="text-3xl">
+        <h1 id="self-heading" ref={heading} tabIndex={-1} className="text-3xl">
           Score your writing <span className="text-base font-normal text-muted">(Self-scored)</span>
         </h1>
         <p className="mt-2 text-muted">Compare your writing with the sample. Tick only what yours really does.</p>
@@ -165,7 +182,7 @@ function TicketAttemptView({ ticket, onRetry }: { ticket: Ticket; onRetry: () =>
           )}
           {ticket.terminal && (
             <>
-              <h3 className="mt-4 font-bold">Terminal on {ticket.customer.name}'s PC (remote session)</h3>
+              <h3 className="mt-4 font-bold">{ticket.customer.name}'s Command Prompt: you ask, {ticket.customer.name} types</h3>
               <div className="mt-2">
                 <Terminal scenario={ticket.terminal} onRun={(input) => setSession((s) => runCommand(ticket, s, input))} />
               </div>

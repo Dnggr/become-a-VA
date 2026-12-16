@@ -37,3 +37,12 @@ describe('getTicket', () => {
     expect(getTicket('nope')).toBeUndefined()
   })
 })
+
+describe('Ticket 4 harmful fixes', () => {
+  it('restarting the office router and copying a coworker IP are critical mistakes', () => {
+    const t4 = getTicket('t4')!
+    const critical = t4.fixes.filter((f) => f.critical).map((f) => f.id)
+    expect(critical).toEqual(expect.arrayContaining(['restart-router', 'copy-static-ip']))
+    expect(t4.fixes.find((f) => f.id === t4.correctFix)?.critical).toBeFalsy()
+  })
+})
