@@ -37,7 +37,7 @@ export function TicketResult({
         Ticket #{ticket.id.replace(/^t/, '')} result
       </h1>
       <p className="mt-3 text-5xl font-bold">{`${score.total} / 100`}</p>
-      <p className={`mt-1 text-xl font-bold ${score.passed ? 'text-pair-green' : 'text-warn'}`}>{status(score)}</p>
+      <p className={`mt-1 text-xl font-bold ${score.passed ? 'text-good' : 'text-warn'}`}>{status(score)}</p>
       <p className="text-sm text-muted">You need 75 with no critical mistake to pass.</p>
 
       {score.criticals.length > 0 && (

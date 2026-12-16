@@ -6,7 +6,7 @@ A free web app that trains students for remote VA and support jobs by making the
 not just watch lessons. Students learn, practice, handle simulated customer tickets, prepare for
 interviews, and finish with a portfolio they can show employers.
 
-**Status:** Phase 0 done (design approved 2026-12-16). No code yet. Decisions and changes to this README are in `docs/ARCHITECTURE.md`, which wins where they differ.
+**Status:** Phase 2 built (sign-in, sync and all 10 tickets) on branch `phase-2-firebase`; waiting on the Firebase console steps in `docs/CHECKLIST.md` to go live. Decisions and changes to this README are in `docs/ARCHITECTURE.md`, which wins where they differ.
 **Owner:** Joshua
 **First track:** IT / Chat Support
 

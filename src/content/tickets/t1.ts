@@ -126,7 +126,7 @@ Result:  Website opened. Confirmed working.`,
   walkthrough: [
     'Ask who and what is affected. Her phone works on the same Wi-Fi, so the router and the internet are fine. The problem is on the laptop.',
     'Ask what she sees. An empty network list means the laptop is not even looking for Wi-Fi, which points to a setting, not a password or signal problem.',
-    'Ask what changed. She was cleaning the keyboard: many laptops have a key that switches airplane mode on.',
+    'Ask what changed. She was cleaning the keyboard just before it stopped, so a stray key press or setting change is worth checking.',
     'Check Quick Settings. Airplane mode turns off wireless connections, including Wi-Fi. Turn it off, turn Wi-Fi on, and confirm a website opens.',
     'Priority P3: one person is affected and there is a quick fix. If her class started in 10 minutes, the guide would make it P2.',
   ],

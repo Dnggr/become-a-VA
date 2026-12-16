@@ -2,6 +2,14 @@
 
 Short log of what each AI session changed. Newest first.
 
+## 2026-12-16: Phase 2 build (branch `phase-2-firebase`)
+- Google sign-in (popup only), one Firestore document per student, keep-the-best saves with dot-path updates, offline cache.
+- Security rules with emulator tests (`npm run test:emu`): own document only, admin read-only, email and createdAt locked, name 1–80 characters.
+- Settings: change your name, sign out. Ticket inbox (`/tickets`) with status and best score; Home shows tickets passed and Continue.
+- All 10 tickets, each `sourced` (Microsoft Learn/Support, CISA, NCSC, Atlassian, NETGEAR). One file per ticket in `src/content/tickets/`.
+- Terminal: `ipconfig /flushdns`. New `--good` color for "Passed" text (4.5:1).
+- `vercel.json` SPA rewrite. Checked in a real browser against the emulator: sign-in, sync, offline.
+
 ## 2026-12-16: Teach and polish (branch `teach-and-polish`)
 - Every ticket now has a `walkthrough` ("How a pro solves it") shown on every result screen.
 - Terminal: `ipconfig /release` and `/renew` change the PC (`execute()` in `terminalSim.ts`, `Scenario.afterRenew`); renew then ping works. Plain `ipconfig` no longer shows DHCP/DNS lines (only `/all`). `/release` and `/renew` no longer count as the ipconfig check.

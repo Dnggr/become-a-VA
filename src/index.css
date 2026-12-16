@@ -11,6 +11,7 @@
   --line: #36496a; /* dividers and card outlines only */
   --edge: #6a80a3; /* borders of things you can press or type in: 3:1 or more */
   --warn: #f0b27a;
+  --good: #5cc98a; /* "passed" text: 4.5:1 or more */
   --orange: #e8731a;
   --green: #2e9b57;
   --blue: #3b7de0;
@@ -26,6 +27,7 @@
   --color-line: var(--line);
   --color-edge: var(--edge);
   --color-warn: var(--warn);
+  --color-good: var(--good);
   --color-pair-orange: var(--orange);
   --color-pair-green: var(--green);
   --color-pair-blue: var(--blue);

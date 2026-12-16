@@ -4,7 +4,7 @@ import { useProgress } from '../lib/progress'
 import type { TicketRecord } from '../lib/progressModel'
 
 const statusText = (r: TicketRecord | undefined) => (!r ? 'New' : r.passed ? 'Passed' : 'Not passed')
-const statusClass = (r: TicketRecord | undefined) => (!r ? 'text-muted' : r.passed ? 'text-pair-green' : 'text-warn')
+const statusClass = (r: TicketRecord | undefined) => (!r ? 'text-muted' : r.passed ? 'text-good' : 'text-warn')
 
 export function Inbox() {
   const { progress } = useProgress()

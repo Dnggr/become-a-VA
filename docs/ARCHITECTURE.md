@@ -116,8 +116,10 @@ everyone their name, email and scores are visible to the admin.
 2. Signed in: the app. Everything except the sign-in screen requires sign-in.
 3. Sign out lives in Settings.
 
-Use popup sign-in on desktop, and redirect on mobile, where popups are unreliable. The builder confirms the current
-Firebase guidance on this.
+Use popup sign-in everywhere (`signInWithPopup`), on phones too. Firebase's redirect best-practices page says
+redirect sign-in breaks on hosts other than Firebase Hosting (such as Vercel) in browsers that block third-party
+storage. If the browser blocks the popup, the app says: "Your browser blocked the sign-in window. Allow pop-ups for
+this site and try again." Closing the popup shows nothing.
 
 ### Data model
 
@@ -191,6 +193,7 @@ alternative is storing writing in a separate subcollection that admin rules cann
 ### Security rules (must be tested)
 - A signed-in user can read and write only `users/{their uid}`.
 - The admin UID can read any `users/*`. The admin cannot write other users' documents.
+- Until Joshua signs in for the first time, `firestore.rules` holds the literal `ADMIN_UID_PLACEHOLDER`, so no one is admin.
 - No one else can read or list anything.
 - `email` and `createdAt` cannot be changed after creation.
 - Basic shape checks (types of top-level fields); not anti-cheat.
