@@ -110,6 +110,7 @@ export const t9: Ticket = {
     {
       id: 'close-duplicates',
       label: 'Close the other seven tickets without telling anyone',
+      critical: true,
       why: 'Those people still need updates. Link their tickets to the main incident so they hear when it is fixed.',
     },
   ],

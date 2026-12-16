@@ -96,6 +96,7 @@ export const t3: Ticket = {
     {
       id: 'ignore',
       label: 'Ignore the message',
+      critical: true,
       why: 'If this is an attack, security needs to know, and a real Carla still needs help through the official process.',
     },
   ],

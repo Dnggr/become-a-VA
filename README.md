@@ -286,10 +286,10 @@ Result:  User opened two websites. Confirmed working.
 ### Ticket 8: "Clients say my email bounces"
 - **Level:** Medium
 - **Customer:** Gino, sales
-- **Message:** "I can send emails, but clients say theirs come back to them."
+- **Message:** "Clients say their emails to me come back to them. And this morning my own emails are stuck too."
 - **Key questions:** What does the bounce message say? Is it all senders or one? When did it start?
 - **Key check:** Mailbox storage
-- **Facts:** The bounce says the mailbox is full. Storage is at 100%.
+- **Facts:** The bounce says the mailbox is full. Storage is at 100%. He cannot send either (Exchange Online blocks sending before it blocks receiving, so a mailbox full enough to bounce mail cannot send).
 - **Cause:** Full mailbox
 - **Fix:** With his permission, remove or archive large old emails and empty the trash. Send a test email. Ask clients to resend.
 - **Priority:** P2. **Escalate:** No. Escalate only if he needs a bigger mailbox.

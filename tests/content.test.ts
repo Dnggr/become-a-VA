@@ -62,13 +62,13 @@ type Row = [id: string, priority: string, escalate: boolean, escalateCritical: b
 const PINNED: Row[] = [
   ['t1', 'P3', false, false, []],
   ['t2', 'P3', false, false, []],
-  ['t3', 'P1', true, true, ['reset-and-send']],
+  ['t3', 'P1', true, true, ['reset-and-send', 'ignore']],
   ['t5', 'P3', false, false, []],
-  ['t6', 'P3', false, false, ['delete-files']],
-  ['t7', 'P1', true, true, ['just-delete']],
+  ['t6', 'P3', false, false, ['delete-files', 'reinstall-windows']],
+  ['t7', 'P1', true, true, ['just-delete', 'antivirus-only', 'reply-sender']],
   ['t8', 'P2', false, false, []],
-  ['t9', 'P1', true, false, []],
-  ['t10', 'P2', false, false, []],
+  ['t9', 'P1', true, false, ['close-duplicates']],
+  ['t10', 'P2', false, false, ['reinstall-vpn']],
 ]
 
 describe.each(PINNED)('ticket %s rules', (id, priority, escalate, escalateCritical, criticalFixes) => {
@@ -140,5 +140,23 @@ describe.each(tickets.map((t) => [t.id, t] as const))('ticket %s scoring', (_, t
   it('every critical fix fails the ticket', () => {
     for (const f of t.fixes.filter((x) => x.critical))
       expect(scoreTicket(t, { ...perfect, fix: f.id }).passed, f.id).toBe(false)
+  })
+})
+
+describe('README scenarios the review found missing', () => {
+  const key = (id: string, action: string) => getTicket(id)!.actions.find((a) => a.id === action)
+  it('t7 asks whether she approved a sign-in prompt or shared a code', () => {
+    expect(key('t7', 'mfa-prompt')?.value).toBe('key')
+  })
+  it('t10 is the angry third contact: read the old tickets, apologize and take ownership', () => {
+    const t = getTicket('t10')!
+    expect(t.message).toMatch(/three times/i)
+    expect(key('t10', 'old-tickets')?.value).toBe('key')
+    expect(t.sampleReply).toMatch(/sorry/i)
+    expect(t.sampleNote).toMatch(/follow up tomorrow/i)
+  })
+  it('t8: a mailbox full enough to bounce mail cannot send either (Exchange Online limits)', () => {
+    expect(getTicket('t8')!.message).not.toMatch(/can still send/i)
+    expect(key('t8', 'send-or-receive')?.reveals).toMatch(/can't send|cannot send|won't send/i)
   })
 })

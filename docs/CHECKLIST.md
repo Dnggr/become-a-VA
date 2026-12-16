@@ -25,10 +25,13 @@ Main goal: make the student industry-ready as a VA / support worker. See `ARCHIT
 
 - [ ] Create a Firebase project (Spark plan)
 - [ ] Enable Authentication → Google provider
-- [ ] Create a Firestore database
+- [ ] Create a Firestore database in **production mode** (never test mode: test mode lets anyone read and write everything)
 - [ ] Add a web app and copy its config into `.env.local`
-- [ ] Add the Vercel domain to Authentication → Authorized domains
-- [ ] After first sign-in, copy your UID into `firestore.rules` and `VITE_ADMIN_UID`
+- [ ] Point the Firebase CLI at the real project: `npx firebase use --add` (pick the project, alias `prod`). `.firebaserc` defaults to the demo emulator project.
+- [ ] Deploy the security rules: `npx firebase deploy --only firestore:rules --project prod`. Without this, production mode denies every save.
+- [ ] In Vercel → Project → Settings → Environment Variables, add every `VITE_FIREBASE_*` value from `.env.local`, then redeploy. Without them the site says "Firebase is not set up yet".
+- [ ] Add the Vercel domain to Authentication → Settings → Authorized domains
+- [ ] After your first sign-in, copy your UID (Authentication → Users) over `ADMIN_UID_PLACEHOLDER` in `firestore.rules`, deploy the rules again, and set `VITE_ADMIN_UID` (used from Phase 5)
 
 ## Bugs
 

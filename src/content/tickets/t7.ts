@@ -5,7 +5,7 @@ export const t7: Ticket = {
   id: 't7',
   title: 'I clicked a weird email link',
   level: 'hard',
-  customer: { name: 'Faye', mood: 'Accounting staff, scared', device: 'Windows 11 work laptop, company email account' },
+  customer: { name: 'Faye', mood: 'HR staff, scared', device: 'Windows 11 work laptop, company email account' },
   message: 'I got an email saying my account would be locked. I clicked the link. Is that bad?',
   actions: [
     {
@@ -38,6 +38,14 @@ export const t7: Ticket = {
       kind: 'check',
       reveals: 'A successful sign-in 4 minutes ago from another country. Faye is in the office.',
       fact: 'Sign-in from an unknown location 4 minutes ago',
+      value: 'key',
+    },
+    {
+      id: 'mfa-prompt',
+      label: 'Did you approve any sign-in prompt on your phone, or share a code with anyone?',
+      kind: 'ask',
+      reveals: 'A prompt popped up on my phone right after, and I tapped Approve because I thought it was me.',
+      fact: 'She approved a sign-in prompt right after entering her password',
       value: 'key',
     },
     {
@@ -98,12 +106,14 @@ export const t7: Ticket = {
     {
       id: 'antivirus-only',
       label: 'Only run an antivirus scan',
-      why: 'There was no attachment. The danger is the stolen password, and a scan does not change it.',
+      critical: true,
+      why: 'There was no attachment. The danger is the stolen password: a scan leaves the attacker signed in.',
     },
     {
       id: 'reply-sender',
       label: 'Reply to the sender to ask if it was real',
-      why: 'Never contact the attacker. Check through a known channel and report it instead.',
+      critical: true,
+      why: 'Never contact the attacker, and this leaves the stolen account open. Secure the account and report it instead.',
     },
   ],
   correctFix: 'secure-and-report',
@@ -120,16 +130,16 @@ Thank you for telling me right away. You did the right thing by reporting it. Th
 
 If you used the same password anywhere else, change it there too. I'll message you as soon as your account is secured.`,
   sampleNote: `Problem: User clicked a phishing link 10 min ago and entered company email password.
-Checked: Sender is a free email posing as IT; link not on company domain. Successful sign-in from another country 4 min ago.
+Checked: User also approved an MFA prompt after entering the password. Sender is a free email posing as IT; link not on company domain. Successful sign-in from another country 4 min ago.
 Cause:   Phishing. Credentials stolen; account accessed by an unknown party.
 Fix:     Password reset. All sessions revoked. MFA checked. Email reported as phishing. A teammate may have received it too.
 Result:  Escalated to security as P1. Waiting on security review.`,
   walkthrough: [
     'Ask what she did on the page. Typing a password on a fake page means the password is stolen, not just "a bad click".',
+    'Ask whether she approved a sign-in prompt or shared a code. Approving a prompt right after typing the password can let the attacker past MFA.',
     'Ask when, and check recent sign-ins. A successful sign-in from another country minutes ago means someone is in the account now.',
     'Check the sender and link without clicking. A free email address and a non-company link confirm it is phishing.',
-    'Act fast: change the password, sign out all sessions, and check MFA. Every minute counts.',
-    'Report it as phishing and escalate to security. A teammate may have the same email, so security can warn others.',
+    'Act fast: change the password, sign out all sessions, check MFA, report it as phishing and escalate to security. A teammate may have the same email, so security can warn others.',
     'Priority P1: a stolen work account is a security incident, and the attacker is active right now.',
   ],
   review: 'sourced',

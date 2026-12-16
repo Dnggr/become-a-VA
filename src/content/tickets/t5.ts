@@ -131,10 +131,10 @@ export const t5: Ticket = {
   terminal: { ...pc, afterRenew: pc },
   sampleReply: `Hi Dina,
 
-Thanks, that detail about the video helped a lot. The internet itself is working, but the DNS address typed in last night doesn't answer, so your laptop can't turn website names into addresses. Your chat app works because it doesn't need that step the same way. Let's put it back:
+Thanks, that detail about the video helped a lot. The internet itself is working, but the DNS address typed in last night doesn't answer, so your laptop can't turn website names into addresses, and websites can't load. Your chat app is already connected, so it keeps working for now. Let's put it back:
 
 1. Open Settings, then Network & internet, then Wi-Fi, then your Wi-Fi's properties.
-2. Next to IP assignment, click Edit and choose Automatic (DHCP). Save.
+2. Next to IP assignment (and DNS server assignment, if your Windows shows it), click Edit and choose Automatic (DHCP). Save.
 3. Open Command Prompt, type ipconfig /flushdns and press Enter.
 4. Open any website to check that it loads.
 

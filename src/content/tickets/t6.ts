@@ -5,8 +5,8 @@ export const t6: Ticket = {
   id: 't6',
   title: 'My computer is very slow',
   level: 'medium',
-  customer: { name: 'Eric', mood: 'Freelancer, frustrated', device: 'Windows 11 laptop, 256 GB drive' },
-  message: 'My laptop takes forever to do anything. It was fine last month.',
+  customer: { name: 'Ed', mood: 'Accountant, not technical, frustrated', device: 'Windows 11 laptop, 256 GB drive' },
+  message: 'It takes forever to open anything. I think I need a new computer.',
   actions: [
     {
       id: 'when-slow',
@@ -18,7 +18,7 @@ export const t6: Ticket = {
     },
     {
       id: 'storage',
-      label: 'Ask Eric to open Settings > System > Storage and read how full drive C is',
+      label: 'Ask Ed to open Settings > System > Storage and read how full drive C is',
       kind: 'check',
       reveals: 'Drive C: 251 GB used of 256 GB. That is 98% full.',
       fact: 'Drive C is 98% full',
@@ -26,7 +26,7 @@ export const t6: Ticket = {
     },
     {
       id: 'startup-apps',
-      label: 'Ask Eric to open Task Manager > Startup apps and count what is enabled',
+      label: 'Ask Ed to open Task Manager > Startup apps and count what is enabled',
       kind: 'check',
       reveals: '23 apps are Enabled, including three game launchers and two cloud sync apps he does not use.',
       fact: '23 apps start with Windows, many unused',
@@ -36,8 +36,8 @@ export const t6: Ticket = {
       id: 'what-changed',
       label: 'Did anything change in the last month?',
       kind: 'ask',
-      reveals: 'I downloaded a lot of client videos to edit. They are all in Downloads.',
-      fact: 'Large client videos were downloaded to the Downloads folder',
+      reveals: 'I downloaded a lot of big client files and scanned records. They are all in Downloads.',
+      fact: 'Large client files were downloaded to the Downloads folder',
       value: 'key',
     },
     {
@@ -80,19 +80,20 @@ export const t6: Ticket = {
   fixes: [
     {
       id: 'free-space-startup',
-      label: 'Free up space safely (Storage Sense, temporary files, move old videos to the external drive or cloud, empty Recycle Bin) and turn off unneeded startup apps',
+      label: 'Free up space safely (Storage Sense, temporary files, move old client files to the external drive or approved storage, empty Recycle Bin) and turn off unneeded startup apps',
       why: 'Low disk space and too many startup apps both slow a PC down. Fixing both without losing his work solves it.',
     },
     {
       id: 'delete-files',
       label: 'Delete the big files in Downloads to make room',
       critical: true,
-      why: 'Those are client videos and the newest ones are not backed up. Deleting a customer’s work without asking can destroy it for good.',
+      why: 'Those are client files and the newest ones are not backed up. Deleting a customer’s work without asking can destroy it for good.',
     },
     {
       id: 'reinstall-windows',
       label: 'Reinstall Windows',
-      why: 'Too drastic. It takes hours, risks his files, and the real cause is a full drive and startup apps.',
+      critical: true,
+      why: 'Too drastic. It takes hours, can wipe his unbacked-up client files, and the real cause is a full drive and startup apps.',
     },
     {
       id: 'buy-new',
@@ -108,11 +109,11 @@ export const t6: Ticket = {
   correctFix: 'free-space-startup',
   priority: 'P3',
   escalate: false,
-  sampleReply: `Hi Eric,
+  sampleReply: `Hi Ed,
 
 Thanks for the details. I found two things slowing your laptop down: drive C is 98% full, and 23 apps start every time Windows starts. Here's the plan:
 
-1. Copy the client videos you're done with to your external drive first, then check they open from there. Only then remove them from Downloads.
+1. Copy the client files you're done with to your external drive first, then check they open from there. Only then remove them from Downloads.
 2. Open Settings, then System, then Storage, and run Cleanup recommendations or Storage Sense to clear temporary files.
 3. Empty the Recycle Bin.
 4. Open Task Manager, go to Startup apps, and disable the game launchers and the sync apps you don't use.
@@ -122,13 +123,13 @@ I won't delete any of your files. Tell me how the restart goes and we'll check t
   sampleNote: `Problem: Laptop slow all the time; startup about 5 minutes. Started after large video downloads.
 Checked: Drive C 98% full (251 of 256 GB). 23 startup apps enabled, many unused.
 Cause:   Low disk space plus too many startup apps.
-Fix:     User moved finished videos to external drive (checked first). Cleaned temporary files, emptied Recycle Bin. Disabled unused startup apps. Restarted.
-Result:  Pending user confirmation of speed and free space. No user files deleted.`,
+Fix:     Sent user steps: copy finished client files to external drive and check them before removing; clear temporary files; empty Recycle Bin; disable unused startup apps; restart. No user files deleted by support.
+Result:  Waiting for user to confirm speed and free space.`,
   walkthrough: [
     'Ask when it is slow. "All the time, even at startup" points to the whole system, not one app.',
     'Check storage. A drive that is almost full slows Windows down and can block updates.',
     'Check startup apps. Each app that starts with Windows slows startup and keeps running in the background.',
-    'Ask what changed: big video downloads. These are the customer’s work, so never delete them. Move them to a backup first, check they open, then remove.',
+    'Ask what changed: big client file downloads. These are the customer’s work, so never delete them. Move them to a backup first, check they open, then remove.',
     'Free space with safe tools (Storage Sense, cleanup recommendations, Recycle Bin) and turn off startup apps he does not need.',
     'Priority P3: one person, slow but still working.',
   ],

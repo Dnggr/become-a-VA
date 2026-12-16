@@ -1,13 +1,21 @@
 import type { Ticket } from '../../types'
 
-// Ticket 10: VPN keeps disconnecting (weak Wi-Fi).
+// Ticket 10: This is the third time! (angry repeat contact; weak Wi-Fi, not the VPN).
 export const t10: Ticket = {
   id: 't10',
-  title: 'VPN keeps disconnecting',
+  title: 'This is the third time!',
   level: 'hard',
-  customer: { name: 'Ivan', mood: 'Remote developer, annoyed', device: 'Windows 11 laptop, company VPN, home Wi-Fi' },
-  message: 'My VPN drops every few minutes. I keep losing my work session.',
+  customer: { name: 'Ivan', mood: 'Remote worker, angry: third contact', device: 'Windows 11 laptop, company VPN, home Wi-Fi' },
+  message: "Your VPN keeps disconnecting. I've contacted you THREE times and you keep telling me to reinstall. Useless.",
   actions: [
+    {
+      id: 'old-tickets',
+      label: "Read Ivan's old tickets",
+      kind: 'check',
+      reveals: 'Two earlier tickets this month, both "VPN disconnects". Both were closed after "reinstall the VPN app". Nobody tested his connection.',
+      fact: 'Two earlier tickets were closed with "reinstall the VPN"; no one tested the connection',
+      value: 'key',
+    },
     {
       id: 'other-apps',
       label: 'Do other things drop too, like video calls?',
@@ -55,10 +63,10 @@ export const t10: Ticket = {
       value: 'neutral',
     },
     {
-      id: 'reinstall-browser',
-      label: 'Ask him to reinstall his browser',
+      id: 'reinstall-again',
+      label: 'Ask him to reinstall the VPN app one more time',
       kind: 'ask',
-      reveals: 'The VPN is not in the browser. Nothing changes.',
+      reveals: 'Are you serious? That is exactly what the last two people said. It did not help.',
       value: 'useless',
     },
     {
@@ -80,13 +88,14 @@ export const t10: Ticket = {
   fixes: [
     {
       id: 'stronger-connection',
-      label: 'Use a wired connection, or move closer to the router (the 2.4 GHz band reaches further through walls if 5 GHz is weak)',
+      label: 'Use a wired connection, or move closer to the router (the 2.4 GHz band reaches further through walls if 5 GHz is weak), then follow up tomorrow',
       why: 'The VPN is stable on a cable, so the Wi-Fi signal at his desk is the problem. A cable or a stronger signal fixes it.',
     },
     {
       id: 'reinstall-vpn',
       label: 'Reinstall the VPN app',
-      why: 'The VPN works perfectly on a cable, so the app is fine.',
+      critical: true,
+      why: 'That already failed twice, and the VPN works perfectly on a cable. A third reinstall wastes his time and tells him nobody read his history.',
     },
     {
       id: 'reset-vpn-account',
@@ -109,6 +118,8 @@ export const t10: Ticket = {
   escalate: false,
   sampleReply: `Hi Ivan,
 
+I'm sorry you've had to contact us three times about this. I've read your two earlier tickets: both ended with a reinstall, and nobody tested your connection. That's on us, and I'm taking this one myself until it's fixed.
+
 Thanks for running those tests, they told us a lot. Your VPN is fine: it stayed connected the whole time on the cable. The problem is the Wi-Fi signal at your desk, which drops for a moment and takes the VPN and your calls down with it.
 
 Best options, in order:
@@ -116,19 +127,19 @@ Best options, in order:
 2. Or work closer to the router, away from the concrete wall.
 3. If you have to stay where you are, try the Wi-Fi name without "5G". The 2.4 GHz band is slower but reaches further through walls.
 
-Let me know which works for you. If the drops come back even on the cable, reply here and I'll look again.`,
-  sampleNote: `Problem: VPN drops every few minutes; video calls also freeze. Remote user on home Wi-Fi.
+I'll check in with you tomorrow to make sure it's holding. If the drops come back before then, reply here and it comes straight to me.`,
+  sampleNote: `Problem: VPN drops every few minutes; video calls also freeze. Remote user on home Wi-Fi. Third contact: two earlier tickets closed with "reinstall VPN", connection never tested.
 Checked: Laptop two rooms and a concrete wall from router, on 5 GHz. ping /t showed timeouts and slow replies on Wi-Fi. On Ethernet the VPN stayed connected, no drops. No other VPN reports.
 Cause:   Weak, unstable Wi-Fi signal at the desk.
 Fix:     Advised wired connection, or moving closer to the router, or the 2.4 GHz band.
-Result:  Stable on Ethernet. Follow up if drops return.`,
+Result:  Stable on Ethernet. Apologized for repeat contacts; I own this ticket. Follow up tomorrow.`,
   walkthrough: [
+    'Read the old tickets first. Two reinstalls already failed, so do not suggest a third. Apologize, show you read the history, and take ownership.',
     'Ask whether other apps drop too. Video calls freezing as well means the connection is the problem, not just the VPN.',
-    'Ask where the laptop is. Distance and a concrete wall weaken Wi-Fi.',
-    'Run a continuous ping (ping /t) to see the drops: "Request timed out" lines prove the connection is unstable.',
+    'Ask where the laptop is (distance and a concrete wall weaken Wi-Fi), then run a continuous ping (ping /t): "Request timed out" lines prove the connection is unstable.',
     'Test with a cable. Stable on a cable, unstable on Wi-Fi: the Wi-Fi signal is the cause.',
-    'Fix the signal: use the cable, move closer, or try the 2.4 GHz band, which covers more distance but is slower.',
-    'Priority P2: one person, but it keeps stopping their work.',
+    'Fix the signal: use the cable, move closer, or try the 2.4 GHz band, which covers more distance but is slower. Follow up the next day.',
+    'Priority P2: one person, but it keeps stopping their work, and this is the third contact.',
   ],
   review: 'sourced',
   sources: [
