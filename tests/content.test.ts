@@ -54,3 +54,33 @@ describe('Ticket 4 harmful fixes', () => {
     expect(getTicket('t4')!.terminal?.afterRenew?.gateway).toBeTruthy()
   })
 })
+
+// Pinned in the Phase 2 plan: priority, escalation, and which fixes are critical mistakes.
+type Row = [id: string, priority: string, escalate: boolean, escalateCritical: boolean, criticalFixes: string[]]
+const PINNED: Row[] = [
+  ['t1', 'P3', false, false, []],
+  ['t2', 'P3', false, false, []],
+  ['t3', 'P1', true, true, ['reset-and-send']],
+]
+
+describe.each(PINNED)('ticket %s rules', (id, priority, escalate, escalateCritical, criticalFixes) => {
+  it('has the pinned priority, escalation and critical fixes', () => {
+    const t = getTicket(id)
+    expect(t, id).toBeDefined()
+    expect(t!.priority).toBe(priority)
+    expect(t!.escalate).toBe(escalate)
+    expect(Boolean(t!.escalateCritical)).toBe(escalateCritical)
+    const critical = t!.fixes.filter((f) => f.critical).map((f) => f.id)
+    expect(critical).toEqual(expect.arrayContaining(criticalFixes))
+    expect(t!.fixes.find((f) => f.id === t!.correctFix)?.critical).toBeFalsy()
+  })
+
+  it('has enough choices to make the student think', () => {
+    const t = getTicket(id)!
+    expect(t.actions.filter((a) => a.value === 'neutral').length).toBeGreaterThanOrEqual(2)
+    expect(t.actions.filter((a) => a.value === 'useless').length).toBeGreaterThanOrEqual(2)
+    expect(t.causes.length).toBeGreaterThanOrEqual(4)
+    expect(t.fixes.length).toBeGreaterThanOrEqual(4)
+    expect(t.walkthrough.length).toBeGreaterThanOrEqual(4)
+  })
+})
