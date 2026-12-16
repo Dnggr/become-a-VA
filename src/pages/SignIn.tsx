@@ -5,7 +5,7 @@ export function SignIn() {
   const { signIn, error, busy } = useAuth()
   const inApp = isInAppBrowser()
   return (
-    <section className="mx-auto max-w-md py-10">
+    <section className="mx-auto max-w-md px-4 py-10">
       <h1 className="text-4xl">Shift Ready</h1>
       <p className="mt-3 text-muted">
         Practice remote IT and chat support by doing the work: talk to customers, run checks, fix the problem and write
