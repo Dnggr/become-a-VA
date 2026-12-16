@@ -2,6 +2,14 @@
 
 Short log of what each AI session changed. Newest first.
 
+## 2026-12-16: Phase 1 build (branch `phase-1-ticket-4`)
+- Vite + React + TS + Tailwind v4 + React Router + Vitest. Dark theme only, system fonts.
+- `lib/scoring.ts` (ticket scoring, keep-the-best rule), `lib/session.ts` (questions/checks/terminal commands), `lib/bestScores.tsx` (in-memory best scores, replaced by Firestore in Phase 2).
+- Ported netlearning's fake Windows terminal (`components/terminalSim.ts`, `Terminal.tsx`).
+- Ticket 4 content in `content/tickets.ts`, marked **Draft**: ipconfig facts confirmed on Microsoft Learn, 169.254/APIPA claim still needs an official source (see CHECKLIST Bugs).
+- Ticket screen: Chat / Facts / Resolve (tabs on phones), self-scored writing against samples, result with breakdown, missed checks and correct answers.
+- Checked in a real browser at 360 px and 1280 px; full keyboard-only run passes.
+
 ## 2026-12-16: Planning (Phase 0)
 - Went through the README's open questions with Joshua. Decisions are recorded in `ARCHITECTURE.md` section 2.
 - Changes from the README: login added (Firebase, Google, open to anyone), admin view (scores + Gmail, read-only),

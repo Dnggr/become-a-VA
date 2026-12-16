@@ -6,7 +6,8 @@ Main goal: make the student industry-ready as a VA / support worker. See `ARCHIT
 
 - [x] **Phase 0:** Answer open questions, write docs. Approved 2026-12-16.
 - [ ] **Phase 1:** App shell, dark theme, ported terminal, Ticket 4 fully playable, scoring. No login.
-  - Done when: a classmate can finish Ticket 4 without help.
+  - [x] Built and tested (43 automated tests; checked at 360 px and 1280 px, keyboard-only pass run). 2026-12-16
+  - [ ] Done when: a classmate can finish Ticket 4 without help. **(Joshua to test)**
 - [ ] **Phase 2:** Firebase (Google sign-in, Firestore sync, security rules + tests), all 10 tickets, inbox.
   - Done when: every ticket passes and fails correctly; progress shows up on a second device.
 - [ ] **Phase 3:** 8 lessons with quizzes.
