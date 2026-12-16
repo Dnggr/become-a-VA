@@ -23,14 +23,14 @@ Main goal: make the student industry-ready as a VA / support worker. See `ARCHIT
 
 ## Joshua's console steps (before Phase 2 goes live)
 
-- [ ] Create a Firebase project (Spark plan)
-- [ ] Enable Authentication → Google provider
-- [ ] Create a Firestore database in **production mode** (never test mode: test mode lets anyone read and write everything)
-- [ ] Add a web app and copy its config into `.env.local`
+- [x] Create a Firebase project: `shift-ready-va` (Spark plan). 2026-12-16
+- [ ] Enable Authentication → Google provider **(Joshua, console only)**
+- [x] Firestore database created (location `nam5`, US; made automatically by the first rules deploy). Create a Firestore database in **production mode** (never test mode: test mode lets anyone read and write everything)
+- [x] Add a web app and copy its config into `.env.local`
 - [ ] Point the Firebase CLI at the real project: `npx firebase use --add` (pick the project, alias `prod`). `.firebaserc` defaults to the demo emulator project.
-- [ ] Deploy the security rules: `npx firebase deploy --only firestore:rules --project prod`. Without this, production mode denies every save.
-- [ ] In Vercel → Project → Settings → Environment Variables, add every `VITE_FIREBASE_*` value from `.env.local`, then redeploy. Without them the site says "Firebase is not set up yet".
-- [ ] Add the Vercel domain to Authentication → Settings → Authorized domains
+- [x] Deploy the security rules: `npx firebase deploy --only firestore:rules --project prod`. Without this, production mode denies every save.
+- [x] Vercel project `shift-ready` (https://shift-ready-zeta.vercel.app), linked to GitHub so pushes to `main` deploy. In Vercel → Project → Settings → Environment Variables, add every `VITE_FIREBASE_*` value from `.env.local`, then redeploy. Without them the site says "Firebase is not set up yet".
+- [ ] Add `shift-ready-zeta.vercel.app` to Authentication → Settings → Authorized domains **(Joshua, console only)**
 - [ ] After your first sign-in, copy your UID (Authentication → Users) over `ADMIN_UID_PLACEHOLDER` in `firestore.rules`, deploy the rules again, and set `VITE_ADMIN_UID` (used from Phase 5)
 
 ## Bugs
