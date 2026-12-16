@@ -92,7 +92,7 @@ describe('settings', () => {
 
     await user.click(screen.getByRole('button', { name: 'Sign in with Google' }))
     // Signing in keeps you on the page you were on (Settings), so go Home.
-    await user.click(await screen.findByRole('link', { name: 'Home' }))
-    expect(await screen.findByText(/Best score: 100/)).toBeInTheDocument()
+    await user.click(await screen.findByRole('link', { name: 'Tickets' }))
+    expect(await screen.findByText(/Best 100/)).toBeInTheDocument()
   })
 })

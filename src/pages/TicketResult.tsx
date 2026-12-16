@@ -117,8 +117,8 @@ export function TicketResult({
         <button className="btn" onClick={onRetry}>
           Try again
         </button>
-        <Link to="/" className="btn btn-quiet">
-          Back to Home
+        <Link to="/tickets" className="btn btn-quiet">
+          Back to tickets
         </Link>
       </div>
     </section>

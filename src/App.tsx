@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { useAuth } from './lib/auth'
 import { Home } from './pages/Home'
+import { Inbox } from './pages/Inbox'
 import { NotFound } from './pages/NotFound'
 import { Settings } from './pages/Settings'
 import { SignIn } from './pages/SignIn'
@@ -15,6 +16,7 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="tickets" element={<Inbox />} />
         <Route path="tickets/:id" element={<TicketWorkspace />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />

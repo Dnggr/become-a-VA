@@ -75,8 +75,8 @@ describe('ticket workspace', () => {
     await resolve(user)
     await finish(user, false)
     expect(screen.getByText(/Best so far: 100/)).toBeInTheDocument()
-    await user.click(screen.getByRole('link', { name: 'Back to Home' }))
-    expect(screen.getByText(/Best score: 100/)).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: 'Back to tickets' }))
+    expect(screen.getByText(/Best 100/)).toBeInTheDocument()
   })
 
   it('a lower pass stays best over a higher-scoring fail', async () => {
