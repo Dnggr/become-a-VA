@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest'
+import { getTicket, tickets } from '../src/content/tickets'
+
+const ids = (list: { id: string }[]) => list.map((x) => x.id)
+const unique = (list: string[]) => new Set(list).size === list.length
+
+describe.each(tickets.map((t) => [t.id, t] as const))('ticket %s', (_, ticket) => {
+  it('correctCause and correctFix exist in choices', () => {
+    expect(ids(ticket.causes)).toContain(ticket.correctCause)
+    expect(ids(ticket.fixes)).toContain(ticket.correctFix)
+  })
+
+  it('action, cause and fix ids are unique within a ticket', () => {
+    expect(unique(ids(ticket.actions))).toBe(true)
+    expect(unique(ids(ticket.causes))).toBe(true)
+    expect(unique(ids(ticket.fixes))).toBe(true)
+  })
+
+  it('every key action has a fact', () => {
+    for (const a of ticket.actions.filter((a) => a.value === 'key')) expect(a.fact, a.id).toBeTruthy()
+  })
+
+  it('every command action has a terminal scenario on its ticket', () => {
+    if (ticket.actions.some((a) => a.command)) expect(ticket.terminal).toBeDefined()
+  })
+
+  it('sourced or expert items list at least one source with an https url', () => {
+    if (ticket.review === 'draft') return
+    expect(ticket.sources.length).toBeGreaterThan(0)
+    for (const s of ticket.sources) expect(s.url).toMatch(/^https:\/\//)
+  })
+})
+
+describe('getTicket', () => {
+  it('returns Ticket 4 by id and undefined for unknown ids', () => {
+    expect(getTicket('t4')?.title).toBe('Connected but no internet')
+    expect(getTicket('nope')).toBeUndefined()
+  })
+})
