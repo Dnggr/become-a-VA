@@ -61,6 +61,9 @@ const PINNED: Row[] = [
   ['t1', 'P3', false, false, []],
   ['t2', 'P3', false, false, []],
   ['t3', 'P1', true, true, ['reset-and-send']],
+  ['t5', 'P3', false, false, []],
+  ['t6', 'P3', false, false, ['delete-files']],
+  ['t7', 'P1', true, true, ['just-delete']],
 ]
 
 describe.each(PINNED)('ticket %s rules', (id, priority, escalate, escalateCritical, criticalFixes) => {
@@ -82,5 +85,14 @@ describe.each(PINNED)('ticket %s rules', (id, priority, escalate, escalateCritic
     expect(t.causes.length).toBeGreaterThanOrEqual(4)
     expect(t.fixes.length).toBeGreaterThanOrEqual(4)
     expect(t.walkthrough.length).toBeGreaterThanOrEqual(4)
+  })
+})
+
+describe('ticket t5 terminal', () => {
+  it('has a DNS terminal whose renew keeps the same settings', () => {
+    const t = getTicket('t5')!
+    expect(t.terminal?.dnsWorks).toBe(false)
+    const { afterRenew, ...pc } = t.terminal!
+    expect(afterRenew).toEqual(pc)
   })
 })
