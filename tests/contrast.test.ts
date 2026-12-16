@@ -18,7 +18,7 @@ const ratio = (a: string, b: string) => {
 }
 
 describe('contrast (WCAG AA)', () => {
-  it.each(['ink', 'muted', 'warn'])('%s text is at least 4.5:1 on panel and surface', (name) => {
+  it.each(['ink', 'muted', 'warn', 'good'])('%s text is at least 4.5:1 on panel and surface', (name) => {
     expect(ratio(token(name), token('panel'))).toBeGreaterThanOrEqual(4.5)
     expect(ratio(token(name), token('surface'))).toBeGreaterThanOrEqual(4.5)
   })

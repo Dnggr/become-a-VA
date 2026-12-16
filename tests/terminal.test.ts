@@ -101,3 +101,32 @@ describe('ping by name', () => {
     expect(run(noDhcp, 'ping 8.8.8.8')[0]).toBe('Pinging 8.8.8.8 with 32 bytes of data:')
   })
 })
+
+const badDns: Scenario = {
+  ip: '192.168.1.40',
+  prefix: 24,
+  gateway: '192.168.1.1',
+  dns: '203.0.113.53',
+  dhcp: true,
+  up: ['192.168.1.1', '8.8.8.8', '203.0.113.9'],
+  names: { 'example.com': '203.0.113.9' },
+  dnsWorks: false,
+}
+
+describe('DNS ticket support', () => {
+  it('ipconfig /flushdns prints the success line and leaves the PC unchanged', () => {
+    const result = execute(badDns, 'ipconfig /flushdns')
+    expect(result.output).toContain('Successfully flushed the DNS Resolver Cache.')
+    expect(result.scenario).toBe(badDns)
+  })
+
+  it('with a broken DNS server, ping by address works but nslookup times out', () => {
+    expect(run(badDns, 'ping 8.8.8.8').join('\n')).toContain('Received = 4')
+    expect(run(badDns, 'nslookup example.com').join('\n')).toContain('timed out')
+    expect(run(badDns, 'ping example.com').join('\n')).toContain('could not find host')
+  })
+
+  it('ipconfig /all shows the DNS server in use', () => {
+    expect(run(badDns, 'ipconfig /all').join('\n')).toMatch(/DNS Servers.*203\.0\.113\.53/)
+  })
+})

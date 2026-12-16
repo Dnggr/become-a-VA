@@ -1,9 +1,10 @@
 import type { Ref } from 'react'
 import { Link } from 'react-router'
+import type { TicketRecord } from '../lib/progressModel'
 import type { TicketScore } from '../lib/scoring'
 import type { Ticket } from '../types'
 
-const status = (s: TicketScore) => (s.passed ? 'PASSED' : 'NOT PASSED')
+const status = (s: { passed: boolean }) => (s.passed ? 'PASSED' : 'NOT PASSED')
 
 export function TicketResult({
   ticket,
@@ -15,7 +16,7 @@ export function TicketResult({
 }: {
   ticket: Ticket
   score: TicketScore
-  best: TicketScore | undefined
+  best: TicketRecord | undefined
   chosen: { cause: string | null; fix: string | null }
   onRetry: () => void
   headingRef?: Ref<HTMLHeadingElement>
@@ -36,7 +37,7 @@ export function TicketResult({
         Ticket #{ticket.id.replace(/^t/, '')} result
       </h1>
       <p className="mt-3 text-5xl font-bold">{`${score.total} / 100`}</p>
-      <p className={`mt-1 text-xl font-bold ${score.passed ? 'text-pair-green' : 'text-warn'}`}>{status(score)}</p>
+      <p className={`mt-1 text-xl font-bold ${score.passed ? 'text-good' : 'text-warn'}`}>{status(score)}</p>
       <p className="text-sm text-muted">You need 75 with no critical mistake to pass.</p>
 
       {score.criticals.length > 0 && (
@@ -111,13 +112,13 @@ export function TicketResult({
         ))}
       </ol>
 
-      {best && <p className="mt-5 text-muted">{`Best so far: ${best.total} (${status(best)})`}</p>}
+      {best && <p className="mt-5 text-muted">{`Best so far: ${best.best} (${status(best)})`}</p>}
       <div className="mt-5 flex flex-wrap gap-3">
         <button className="btn" onClick={onRetry}>
           Try again
         </button>
-        <Link to="/" className="btn btn-quiet">
-          Home
+        <Link to="/tickets" className="btn btn-quiet">
+          Back to tickets
         </Link>
       </div>
     </section>

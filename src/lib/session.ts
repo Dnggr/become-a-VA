@@ -26,7 +26,7 @@ export function takeAction(ticket: Ticket, s: Session, actionId: string): Sessio
 const firstWord = (text: string) => text.trim().toLowerCase().split(/\s+/)[0] ?? ''
 
 // These change the PC (they are the fix), so they never count as the read-only check.
-const FIX_ARGS = ['/release', '/renew']
+const FIX_ARGS = ['/release', '/renew', '/flushdns']
 
 export function runCommand(ticket: Ticket, s: Session, input: string): Session {
   const typed = firstWord(input)

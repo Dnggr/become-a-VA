@@ -65,6 +65,8 @@ export function execute(s: Scenario, input: string): { output: string[]; scenari
     const released = { ...s, ip: RELEASED, gateway: "", dns: "", dnsWorks: false };
     return { output: ipconfigLines(released, false), scenario: released };
   }
+  if (command === "ipconfig" && arg === "/flushdns")
+    return { output: ["Windows IP Configuration", "", "Successfully flushed the DNS Resolver Cache."], scenario: s };
   if (command === "ipconfig" && arg === "/renew") {
     if (!s.afterRenew)
       return {

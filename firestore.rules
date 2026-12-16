@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Joshua's account. Replace after the first sign-in (see docs/CHECKLIST.md).
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'ADMIN_UID_PLACEHOLDER';
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Basic shape only. This is not anti-cheat: students can still edit their own scores.
+    function validShape(d) {
+      return d.keys().hasOnly(['name', 'email', 'createdAt', 'lastActive', 'lessons', 'tickets', 'shift', 'interview', 'portfolio'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 80
+        && d.email is string
+        && d.createdAt is timestamp && d.lastActive is timestamp
+        && d.lessons is map && d.tickets is map && d.interview is map
+        && d.portfolio is list
+        && (d.shift == null || d.shift is map);
+    }
+
+    match /users/{uid} {
+      allow get, list: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && validShape(request.resource.data)
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if isOwner(uid)
+        && validShape(request.resource.data)
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+  }
+}
