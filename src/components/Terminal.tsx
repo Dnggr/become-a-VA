@@ -52,8 +52,8 @@ export function Terminal({ scenario, onRun }: { scenario: Scenario; onRun?: (inp
           <span aria-hidden className="flex-none whitespace-nowrap">
             C:\&gt;
           </span>
-          <span className="sr-only">Command</span>
           <input
+            aria-label="Command"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             autoCapitalize="off"
